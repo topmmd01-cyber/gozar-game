@@ -1,0 +1,109 @@
+@import "tailwindcss";
+@import "@fontsource-variable/vazirmatn";
+@import "@fontsource/playpen-sans-arabic/400.css";
+@import "@fontsource/playpen-sans-arabic/700.css";
+
+@layer base {
+  html, body, #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: "Vazirmatn Variable", "Vazirmatn", Tahoma, sans-serif;
+    direction: rtl;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.font-handwritten {
+  font-family: "Playpen Sans Arabic", "Vazirmatn Variable", cursive, sans-serif;
+}
+
+.font-mono-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  direction: ltr;
+}
+
+@keyframes sprite-breathe {
+  0%, 100% {
+    transform: translateY(0px) scaleY(1);
+  }
+  50% {
+    transform: translateY(-3px) scaleY(1.005);
+  }
+}
+
+@keyframes sprite-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ui-shake-subtle {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  20% { transform: translate(-2px, 1px) rotate(-0.25deg); }
+  40% { transform: translate(2px, -1px) rotate(0.2deg); }
+  60% { transform: translate(-1px, -2px) rotate(-0.15deg); }
+  80% { transform: translate(2px, 1px) rotate(0.15deg); }
+}
+
+@keyframes glitch-skew {
+  0%, 100% { transform: skewX(0deg); }
+  25% { transform: skewX(1.5deg) translateX(2px); }
+  50% { transform: skewX(-2deg) translateX(-3px); }
+  75% { transform: skewX(0.8deg) translateX(1px); }
+}
+
+@keyframes float-dust {
+  0% { transform: translateY(0) translateX(0); opacity: 0; }
+  25% { opacity: 0.6; }
+  75% { opacity: 0.4; }
+  100% { transform: translateY(-45px) translateX(15px); opacity: 0; }
+}
+
+@keyframes slow-pan {
+  0%, 100% { transform: scale(1.03) translate(0, 0); }
+  50% { transform: scale(1.06) translate(-0.8%, -0.5%); }
+}
+
+.animate-breathe {
+  animation: sprite-breathe 4.4s ease-in-out infinite;
+}
+
+.animate-sprite-enter {
+  animation: sprite-enter 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-ui-shake {
+  animation: ui-shake-subtle 0.28s ease-in-out infinite;
+}
+
+.animate-glitch-skew {
+  animation: glitch-skew 0.22s steps(2, end) infinite;
+}
+
+.animate-slow-pan {
+  animation: slow-pan 28s ease-in-out infinite;
+}
+
+/* Custom scrollbar for history & save modals */
+.vn-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.vn-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 999px;
+}
+.vn-scroll::-webkit-scrollbar-thumb {
+  background: rgba(245, 190, 120, 0.35);
+  border-radius: 999px;
+}
+.vn-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 190, 120, 0.55);
+}
